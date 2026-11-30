@@ -70,7 +70,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
     alt-shift-t = 'exec-and-forget ~/deploy/scratch/aeroname move-node'
     alt-shift-r = 'exec-and-forget ~/deploy/scratch/aeroname move-all'
 
-    alt-y = 'exec-and-forget open -a iTerm ~/deploy/misc/iterm-launch.command'
+    alt-y = 'exec-and-forget open -a iTerm ~/deploy/misc/iterm-ssh-work-plain.command'
 
     cmd-h = [] # Disable "hide application"
 
