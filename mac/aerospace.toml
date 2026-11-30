@@ -1,10 +1,16 @@
 # Reference: https://github.com/i3/i3/blob/next/etc/config
 
+config-version = 2
+
+# In config-version 1 this was inferred from the workspaces used in bindings.
+# In config-version 2 it must be explicit.
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
 # Mouse follows focus when focused monitor changes
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+#on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 [exec]
     inherit-env-vars = true
@@ -13,47 +19,17 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
 [mode.main.binding]
-    # See: https://nikitabobko.github.io/AeroSpace/goodies#open-a-new-window-with-applescript
-    alt-enter = '''exec-and-forget osascript -e '
-    tell application "iTerm2"
-        create window with default profile
-    end tell'
-    '''
+    # iTerm windows are opened via `open` rather than AppleScript: AeroSpace's
+    # self-signed identity can't obtain Automation (AppleEvents) permission on
+    # recent macOS, so osascript -> iTerm is silently denied.
+    alt-enter = 'exec-and-forget open -a iTerm ~'
 
-    alt-shift-enter = '''exec-and-forget osascript -e '
-    tell application "iTerm2"
-        create window with default profile
-        tell current session of current window
-            write text "ssh work -t -- tmux new -A -s 0; exit"
-        end tell
-    end tell'
-    '''
+    alt-shift-enter = 'exec-and-forget open -a iTerm ~/deploy/misc/iterm-ssh-work.command'
 
-    # Opens a new firefox window, waits for it to gain focus, then moves it to
+    # Opens a new browser window, waits for it to gain focus, then moves it to
     # the current workspace.  Thanks ChatGPT
     alt-p = [
-      '''exec-and-forget
-    ws="$(aerospace list-workspaces --focused | head -n1)"
-
-    # Focused window id before (may fail if nothing focused)
-    old_id="$(aerospace list-windows --focused --format "%{window-id}" 2>/dev/null || true)"
-
-    # Force a *new* Firefox window
-    open -na "Firefox" --args --new-window
-
-    # Wait until the focused window is Firefox *and* it isn't the old focused id
-    for _ in $(seq 1 60); do
-      new_id="$(aerospace list-windows --focused --format "%{window-id}" 2>/dev/null || true)"
-      new_app="$(aerospace list-windows --focused --format "%{app-bundle-id}" 2>/dev/null || true)"
-
-      if [ -n "$new_id" ] && [ "$new_id" != "$old_id" ] && [ "$new_app" = "org.mozilla.firefox" ]; then
-        aerospace move-node-to-workspace --window-id "$new_id" --focus-follows-window "$ws"
-        exit 0
-      fi
-
-      sleep 0.05
-    done
-    '''
+      '''exec-and-forget ~/deploy/misc/aerospace-browser'''
     ]
 
     alt-m = 'workspace-back-and-forth'
@@ -76,14 +52,6 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     alt-shift-period = 'layout accordion horizontal vertical'
     alt-shift-space = 'layout floating tiling' # 'floating toggle' in i3
 
-    # Not supported, because this command is redundant in AeroSpace mental model.
-    # See: https://nikitabobko.github.io/AeroSpace/guide#floating-windows
-    #alt-space = 'focus toggle_tiling_floating'
-
-    # `focus parent`/`focus child` are not yet supported, and it's not clear whether they
-    # should be supported at all https://github.com/nikitabobko/AeroSpace/issues/5
-    # alt-a = 'focus parent'
-
     alt-1 = 'summon-workspace 1'
     alt-2 = 'summon-workspace 2'
     alt-3 = 'summon-workspace 3'
@@ -94,7 +62,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     alt-8 = 'summon-workspace 8'
     alt-9 = 'summon-workspace 9'
 
-    alt-shift-c = 'reload-config'
+    alt-shift-c = 'exec-and-forget ~/deploy/misc/md_to_html_clip.sh'
 
     alt-r = 'mode resize'
 
@@ -102,14 +70,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     alt-shift-t = 'exec-and-forget ~/deploy/scratch/aeroname move-node'
     alt-shift-r = 'exec-and-forget ~/deploy/scratch/aeroname move-all'
 
-    alt-y = '''exec-and-forget osascript -e '
-    tell application "iTerm2"
-        create window with default profile
-        tell current session of current window
-            write text "~/launchable/_launch ; exit"
-        end tell
-    end tell'
-    '''
+    alt-y = 'exec-and-forget open -a iTerm ~/deploy/misc/iterm-launch.command'
 
     cmd-h = [] # Disable "hide application"
 

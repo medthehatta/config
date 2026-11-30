@@ -1,3 +1,4 @@
+unalias ls
 alias ls="ls --color=auto"
 unalias grep
 export BASH_SILENCE_DEPRECATION_WARNING=1
