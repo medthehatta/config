@@ -18,6 +18,11 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 [exec.env-vars]
     PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
+# Float Slack instead of tiling it
+[[on-window-detected]]
+    if.app-id = 'com.tinyspeck.slackmacgap'
+    run = 'layout floating'
+
 [mode.main.binding]
     # iTerm windows are opened via `open` rather than AppleScript: AeroSpace's
     # self-signed identity can't obtain Automation (AppleEvents) permission on
@@ -70,7 +75,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
     alt-shift-t = 'exec-and-forget ~/deploy/scratch/aeroname move-node'
     alt-shift-r = 'exec-and-forget ~/deploy/scratch/aeroname move-all'
 
-    alt-y = 'exec-and-forget open -a iTerm ~/deploy/misc/iterm-ssh-work-plain.command'
+    alt-y = 'exec-and-forget ~/deploy/misc/aerospace-iterm-float ~/deploy/misc/iterm-ssh-work-plain.command'
 
     cmd-h = [] # Disable "hide application"
 
