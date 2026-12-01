@@ -27,12 +27,16 @@ enable-normalization-opposite-orientation-for-nested-containers = true
     # iTerm windows are opened via `open` rather than AppleScript: AeroSpace's
     # self-signed identity can't obtain Automation (AppleEvents) permission on
     # recent macOS, so osascript -> iTerm is silently denied.
-    alt-enter = 'exec-and-forget open -a iTerm ~'
+    #
+    # Launchers use `open -g` (via aerospace-open-bg) so the app isn't activated:
+    # activation raises the app's last-focused window, which may be on another
+    # workspace and would make AeroSpace switch to it.
+    alt-enter = 'exec-and-forget ~/deploy/misc/aerospace-open-bg com.googlecode.iterm2 -a iTerm ~'
 
-    alt-shift-enter = 'exec-and-forget open -a iTerm ~/deploy/misc/iterm-ssh-work.command'
+    alt-shift-enter = 'exec-and-forget ~/deploy/misc/aerospace-open-bg com.googlecode.iterm2 -a iTerm ~/deploy/misc/iterm-ssh-work.command'
 
-    # Opens a new browser window, waits for it to gain focus, then moves it to
-    # the current workspace.  Thanks ChatGPT
+    # Opens a new browser window on the current workspace and focuses it,
+    # without switching workspaces.
     alt-p = [
       '''exec-and-forget ~/deploy/misc/aerospace-browser'''
     ]
