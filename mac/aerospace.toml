@@ -18,9 +18,9 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 [exec.env-vars]
     PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
-# Float Slack instead of tiling it
+# Float Zoom instead of tiling it
 [[on-window-detected]]
-    if.app-id = 'com.tinyspeck.slackmacgap'
+    if.app-id = 'us.zoom.xos'
     run = 'layout floating'
 
 [mode.main.binding]
@@ -79,7 +79,8 @@ enable-normalization-opposite-orientation-for-nested-containers = true
     alt-shift-t = 'exec-and-forget ~/deploy/scratch/aeroname move-node'
     alt-shift-r = 'exec-and-forget ~/deploy/scratch/aeroname move-all'
 
-    alt-y = 'exec-and-forget ~/deploy/misc/aerospace-iterm-float ~/deploy/misc/iterm-ssh-work-plain.command'
+    alt-y = 'exec-and-forget ~/deploy/misc/aerospace-iterm-ssh-run'
+    alt-shift-y = 'exec-and-forget ~/deploy/misc/aerospace-iterm-float ~/deploy/misc/iterm-ssh-work-plain.command'
 
     cmd-h = [] # Disable "hide application"
 
